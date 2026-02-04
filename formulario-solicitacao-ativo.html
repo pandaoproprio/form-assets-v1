@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitação de Ativos de TI | CEAP - AnnITrack</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2c5aa0;
+            --secondary-color: #1e3a5f;
+            --accent-color: #ff6b35;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --light-bg: #f8f9fa;
+            --border-color: #dee2e6;
+            --text-primary: #212529;
+            --text-secondary: #6c757d;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--text-primary);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header img {
+            max-width: 150px;
+            margin-bottom: 15px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .form-content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid var(--light-bg);
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 20px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--accent-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-number {
+            background: var(--accent-color);
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-row.full {
+            grid-template-columns: 1fr;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+            font-size: 14px;
+        }
+
+        label.required::after {
+            content: " *";
+            color: var(--danger-color);
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="time"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        input[type="date"]:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(44, 90, 160, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .checkbox-group,
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .checkbox-item,
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .checkbox-item:hover,
+        .radio-item:hover {
+            background: var(--light-bg);
+        }
+
+        input[type="checkbox"],
+        input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: var(--primary-color);
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        table thead {
+            background: var(--light-bg);
+        }
+
+        table th,
+        table td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid var(--border-color);
+            font-size: 14px;
+        }
+
+        table th {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .declaration-box {
+            background: #fff3cd;
+            border: 2px solid var(--warning-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .declaration-box h4 {
+            color: #856404;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .declaration-items {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .declaration-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .declaration-item input[type="checkbox"] {
+            margin-top: 3px;
+        }
+
+        .declaration-item label {
+            font-weight: normal;
+            margin: 0;
+        }
+
+        .signature-section {
+            background: var(--light-bg);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .signature-field {
+            border-bottom: 2px solid var(--text-secondary);
+            padding: 40px 10px 10px;
+            margin: 10px 0;
+            position: relative;
+        }
+
+        .signature-field::before {
+            content: "Assinatura";
+            position: absolute;
+            top: 10px;
+            left: 0;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(44, 90, 160, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--text-secondary);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .btn-success {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .alert {
+            padding: 15px 20px;
+            border-radius: 6px;
+            margin: 20px 0;
+            display: none;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            color: #0c5460;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            border-left: 4px solid var(--success-color);
+            color: #155724;
+        }
+
+        .protocol-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .protocol-box h3 {
+            margin-bottom: 10px;
+        }
+
+        .protocol-number {
+            font-size: 32px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .help-text {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .btn-group {
+                display: none;
+            }
+            .container {
+                box-shadow: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .form-content {
+                padding: 20px;
+            }
+            .header {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>📋 FORMULÁRIO DE SOLICITAÇÃO DE ATIVOS DE TI</h1>
+            <p>Centro de Articulação de Populações Marginalizadas – CEAP</p>
+            <p style="font-size: 13px; margin-top: 5px;">Sistema AnnITrack | Área de Tecnologia e Inovação</p>
+        </div>
+
+        <div class="form-content">
+            <form id="assetRequestForm">
+                
+                <!-- Protocol Box -->
+                <div class="protocol-box">
+                    <h3>Protocolo da Solicitação</h3>
+                    <div class="protocol-number" id="protocolNumber">AT-2025-00001</div>
+                    <p style="font-size: 14px; margin-top: 10px;">
+                        Data: <span id="requestDate"></span> | Hora: <span id="requestTime"></span>
+                    </p>
+                </div>
+
+                <div class="alert alert-info" id="infoAlert">
+                    <strong>ℹ️ Informação:</strong> Todos os campos marcados com (*) são obrigatórios.
+                </div>
+
+                <!-- Seção 1: Dados do Solicitante -->
+                <div class="section">
+                    <h2 class="section-title">
+                        <span class="section-number">1</span>
+                        Dados do Solicitante
+                    </h2>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nomeCompleto" class="required">Nome Completo</label>
+                            <input type="text" id="nomeCompleto" name="nomeCompleto" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cpf" class="required">CPF</label>
+                            <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="cargo" class="required">Cargo/Função</label>
+                            <input type="text" id="cargo" name="cargo" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="area" class="required">Área/Departamento</label>
+                            <select id="area" name="area" required>
+                                <option value="">Selecione...</option>
+                                <option value="diretoria">Diretoria Executiva</option>
+                                <option value="atis">ATIS - Área de Tecnologia e Inovação</option>
+                                <option value="financeiro">Financeiro</option>
+                                <option value="rh">Recursos Humanos</option>
+                                <option value="projetos">Gestão de Projetos</option>
+                                <option value="comunicacao">Comunicação</option>
+                                <option value="administrativo">Administrativo</option>
+                                <option value="outro">Outro</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email" class="required">E-mail Institucional</label>
+                            <input type="email" id="email" name="email" placeholder="nome@ceap.org.br" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="telefone" class="required">Ramal/Telefone</label>
+                            <input type="tel" id="telefone" name="telefone" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="required">Tipo de Vínculo</label>
+                            <div class="radio-group">
+                                <div class="radio-item">
+                                    <input type="radio" id="vincCLT" name="tipoVinculo" value="clt" required>
+                                    <label for="vincCLT">Colaborador CLT</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" id="vincEstagio" name="tipoVinculo" value="estagiario">
+                                    <label for="vincEstagio">Estagiário</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" id="vincConsultor" name="tipoVinculo" value="consultor">
+                                    <label for="vincConsultor">Consultor</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" id="vincPrestador" name="tipoVinculo" value="prestador">
+                                    <label for="vincPrestador">Prestador de Serviço</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="dataAdmissao" class="required">Data de Admissão/Início</label>
+                            <input type="date" id="dataAdmissao" name="dataAdmissao" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seção 2: Equipamento Solicitado -->
+                <div class="section">
+                    <h2 class="section-title">
+                        <span class="section-number">2</span>
+                        Dados do Equipamento Solicitado
+                    </h2>
+
+                    <div class="form-group">
+                        <label class="required">Tipo de Ativo</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="tipoDesktop" name="tipoAtivo" value="desktop">
+                                <label for="tipoDesktop">💻 Desktop/Computador</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="tipoNotebook" name="tipoAtivo" value="notebook">
+                                <label for="tipoNotebook">💼 Notebook</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="tipoTablet" name="tipoAtivo" value="tablet">
+                                <label for="tipoTablet">📱 Tablet</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="tipoSmartphone" name="tipoAtivo" value="smartphone">
+                                <label for="tipoSmartphone">📞 Smartphone</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="tipoMonitor" name="tipoAtivo" value="monitor">
+                                <label for="tipoMonitor">🖥️ Monitor</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="tipoImpressora" name="tipoAtivo" value="impressora">
+                                <label for="tipoImpressora">🖨️ Impressora</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="tipoAudiovisual" name="tipoAtivo" value="audiovisual">
+                                <label for="tipoAudiovisual">🎥 Equipamento Audiovisual</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="tipoOutro" name="tipoAtivo" value="outro">
+                                <label for="tipoOutro">➕ Outro</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="especificacoes">Especificações Técnicas Requeridas</label>
+                        <textarea id="especificacoes" name="especificacoes" placeholder="Descreva as especificações mínimas necessárias (processador, memória RAM, armazenamento, etc.)"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Periféricos/Acessórios Adicionais</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="periMouse" name="perifericos" value="mouse">
+                                <label for="periMouse">🖱️ Mouse</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="periTeclado" name="perifericos" value="teclado">
+                                <label for="periTeclado">⌨️ Teclado</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="periWebcam" name="perifericos" value="webcam">
+                                <label for="periWebcam">📷 Webcam</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="periHeadset" name="perifericos" value="headset">
+                                <label for="periHeadset">🎧 Headset</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seção 3: Justificativa -->
+                <div class="section">
+                    <h2 class="section-title">
+                        <span class="section-number">3</span>
+                        Justificativa da Solicitação
+                    </h2>
+
+                    <div class="form-group">
+                        <label class="required">Finalidade do Uso</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="finAdm" name="finalidade" value="administrativo">
+                                <label for="finAdm">Atividades administrativas</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="finProjetos" name="finalidade" value="projetos">
+                                <label for="finProjetos">Desenvolvimento de projetos</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="finDados" name="finalidade" value="dados">
+                                <label for="finDados">Análise de dados</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="finComunicacao" name="finalidade" value="comunicacao">
+                                <label for="finComunicacao">Comunicação institucional</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="finAudiovisual" name="finalidade" value="audiovisual">
+                                <label for="finAudiovisual">Produção audiovisual</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="finSeguranca" name="finalidade" value="seguranca">
+                                <label for="finSeguranca">Segurança Cibernética</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="descricaoNecessidade" class="required">Descrição Detalhada da Necessidade</label>
+                        <textarea id="descricaoNecessidade" name="descricaoNecessidade" placeholder="Descreva detalhadamente por que precisa deste equipamento e como ele será utilizado no seu trabalho..." required></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="required">Urgência</label>
+                            <select id="urgencia" name="urgencia" required>
+                                <option value="">Selecione...</option>
+                                <option value="normal">Normal (até 7 dias úteis)</option>
+                                <option value="media">Média (até 3 dias úteis)</option>
+                                <option value="alta">Alta (até 24 horas)</option>
+                                <option value="critica">Crítica (imediato)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="justificativaUrgencia">Justificativa da Urgência</label>
+                            <textarea id="justificativaUrgencia" name="justificativaUrgencia" rows="3"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="dataInicio" class="required">Data de Início</label>
+                            <input type="date" id="dataInicio" name="dataInicio" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="dataTermino">Data de Término (se aplicável)</label>
+                            <input type="date" id="dataTermino" name="dataTermino">
+                            <p class="help-text">Deixe em branco para uso contínuo</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seção 4: Local de Utilização -->
+                <div class="section">
+                    <h2 class="section-title">
+                        <span class="section-number">4</span>
+                        Local de Utilização
+                    </h2>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="endereco" class="required">Endereço Principal</label>
+                            <input type="text" id="endereco" name="endereco" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="sala" class="required">Sala/Setor</label>
+                            <input type="text" id="sala" name="sala" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Necessita uso externo?</label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" id="externoNao" name="usoExterno" value="nao" required>
+                                <label for="externoNao">Não</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="externoSim" name="usoExterno" value="sim">
+                                <label for="externoSim">Sim</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group" id="justificativaExternoGroup" style="display: none;">
+                        <label for="justificativaExterno" class="required">Justificativa para Uso Externo</label>
+                        <textarea id="justificativaExterno" name="justificativaExterno"></textarea>
+                    </div>
+                </div>
+
+                <!-- Seção 5: Softwares e Acessos -->
+                <div class="section">
+                    <h2 class="section-title">
+                        <span class="section-number">5</span>
+                        Softwares e Acessos Necessários
+                    </h2>
+
+                    <div class="form-group">
+                        <label>Sistemas Institucionais</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="sysEmail" name="sistemas" value="email">
+                                <label for="sysEmail">✉️ E-mail institucional</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="sysAnniConecta" name="sistemas" value="anniconecta">
+                                <label for="sysAnniConecta">🔗 AnnIConecta (ERP)</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="sysConformia" name="sistemas" value="conformia">
+                                <label for="sysConformia">🔒 Conformia (LGPD)</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="sysAsana" name="sistemas" value="asana">
+                                <label for="sysAsana">📊 Asana</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="sysGoogle" name="sistemas" value="google">
+                                <label for="sysGoogle">📁 Google Workspace</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Softwares Específicos</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="swOffice" name="softwares" value="office">
+                                <label for="swOffice">📝 Pacote Office / LibreOffice</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="swAdobe" name="softwares" value="adobe">
+                                <label for="swAdobe">🎨 Adobe Creative Suite</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="swVideo" name="softwares" value="videoconferencia">
+                                <label for="swVideo">📹 Videoconferência (Zoom, Teams, Meet)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="outrosSoftwares">Outros Softwares</label>
+                        <textarea id="outrosSoftwares" name="outrosSoftwares" rows="3" placeholder="Liste outros softwares necessários..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Seção 6: Declaração de Ciência -->
+                <div class="section">
+                    <h2 class="section-title">
+                        <span class="section-number">6</span>
+                        Declaração de Ciência e Compromisso
+                    </h2>
+
+                    <div class="declaration-box">
+                        <h4>⚠️ POLÍTICA DE USO DE EQUIPAMENTOS DE TI - VERSÃO 1.4</h4>
+                        <p style="margin-bottom: 15px;">Declaro ter lido e compreendido integralmente a Política de Uso de Equipamentos de Tecnologia da Informação do CEAP, vigente de 12/11/2025 a 31/12/2026, e comprometo-me a:</p>
+                        
+                        <div class="declaration-items">
+                            <div class="declaration-item">
+                                <input type="checkbox" id="decl1" name="declaracoes" value="uso_institucional" required>
+                                <label for="decl1">Utilizar o equipamento exclusivamente para fins institucionais</label>
+                            </div>
+                            <div class="declaration-item">
+                                <input type="checkbox" id="decl2" name="declaracoes" value="preservar" required>
+                                <label for="decl2">Preservar a integridade física e lógica do ativo</label>
+                            </div>
+                            <div class="declaration-item">
+                                <input type="checkbox" id="decl3" name="declaracoes" value="acesso_ti" required>
+                                <label for="decl3">Permitir acesso para manutenção, auditoria e atualização pela Área de TI</label>
+                            </div>
+                            <div class="declaration-item">
+                                <input type="checkbox" id="decl4" name="declaracoes" value="nao_instalar" required>
+                                <label for="decl4">NÃO instalar softwares, aplicativos ou extensões sem autorização prévia</label>
+                            </div>
+                            <div class="declaration-item">
+                                <input type="checkbox" id="decl5" name="declaracoes" value="nao_copiar" required>
+                                <label for="decl5">NÃO copiar, transferir ou deletar dados institucionais sem autorização</label>
+                            </div>
+                            <div class="declaration-item">
+                                <input type="checkbox" id="decl6" name="declaracoes" value="lgpd" required>
+                                <label for="decl6">Observar estritamente a LGPD e as políticas de segurança da informação</label>
+                            </div>
+                            <div class="declaration-item">
+                                <input type="checkbox" id="decl7" name="declaracoes" value="propriedade" required>
+                                <label for="decl7">Estar ciente de que o equipamento é de propriedade institucional, sem uso pessoal ou exclusivo</label>
+                            </div>
+                            <div class="declaration-item">
+                                <input type="checkbox" id="decl8" name="declaracoes" value="monitoramento" required>
+                                <label for="decl8">Estar ciente de que todo acesso será monitorado e registrado</label>
+                            </div>
+                            <div class="declaration-item">
+                                <input type="checkbox" id="decl9" name="declaracoes" value="devolucao" required>
+                                <label for="decl9">Devolver o equipamento em perfeitas condições em até 48h após encerramento do vínculo</label>
+                            </div>
+                            <div class="declaration-item">
+                                <input type="checkbox" id="decl10" name="declaracoes" value="penalidades" required>
+                                <label for="decl10">Aceitar que o descumprimento desta política pode resultar em penalidades administrativas</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="signature-section">
+                        <div class="form-group">
+                            <label for="assinaturaSolicitante" class="required">Assinatura Digital do Solicitante</label>
+                            <input type="text" id="assinaturaSolicitante" name="assinaturaSolicitante" placeholder="Digite seu nome completo como assinatura" required>
+                            <p class="help-text">Ao digitar seu nome, você concorda com todos os termos acima</p>
+                        </div>
+                        <div class="form-group">
+                            <label for="dataAssinatura" class="required">Data</label>
+                            <input type="date" id="dataAssinatura" name="dataAssinatura" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seção 7: Aprovação do Gestor -->
+                <div class="section" style="background: var(--light-bg); padding: 20px; border-radius: 8px;">
+                    <h2 class="section-title">
+                        <span class="section-number">7</span>
+                        Aprovação do Gestor Imediato
+                    </h2>
+                    <p style="font-style: italic; color: var(--text-secondary); margin-bottom: 20px;">
+                        Esta seção será preenchida pelo gestor imediato do solicitante
+                    </p>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nomeGestor">Nome do Gestor</label>
+                            <input type="text" id="nomeGestor" name="nomeGestor">
+                        </div>
+                        <div class="form-group">
+                            <label for="cargoGestor">Cargo</label>
+                            <input type="text" id="cargoGestor" name="cargoGestor">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Parecer do Gestor</label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" id="parecerAprovado" name="parecerGestor" value="aprovado">
+                                <label for="parecerAprovado">✅ Aprovado</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="parecerRessalvas" name="parecerGestor" value="ressalvas">
+                                <label for="parecerRessalvas">⚠️ Aprovado com ressalvas</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="parecerNegado" name="parecerGestor" value="negado">
+                                <label for="parecerNegado">❌ Negado</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="observacoesGestor">Observações</label>
+                        <textarea id="observacoesGestor" name="observacoesGestor" rows="4"></textarea>
+                    </div>
+                </div>
+
+                <!-- Botões de Ação -->
+                <div class="btn-group">
+                    <button type="button" class="btn btn-secondary" onclick="window.print()">🖨️ Imprimir</button>
+                    <button type="button" class="btn btn-secondary" onclick="salvarRascunho()">💾 Salvar Rascunho</button>
+                    <button type="submit" class="btn btn-primary">📤 Enviar Solicitação</button>
+                </div>
+
+                <div class="alert alert-success" id="successAlert" style="display: none;">
+                    <strong>✅ Sucesso!</strong> Sua solicitação foi registrada no sistema AnnITrack com o protocolo <strong id="successProtocol"></strong>
+                </div>
+
+            </form>
+
+            <!-- Footer -->
+            <div style="margin-top: 40px; padding-top: 20px; border-top: 2px solid var(--border-color); text-align: center; color: var(--text-secondary); font-size: 12px;">
+                <p><strong>Política Aplicável:</strong> Política de Uso de Equipamentos de TI v1.4 (12/11/2025 a 31/12/2026)</p>
+                <p><strong>Sistema de Gestão:</strong> AnnITrack Asset Management</p>
+                <p><strong>Conformidade:</strong> LGPD, ISO/IEC 27001, COBIT 2019, ITIL v4</p>
+                <p style="margin-top: 15px;">Este documento é controlado pela Área de Tecnologia e Inovação do CEAP</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Gerar protocolo automático
+        function gerarProtocolo() {
+            const ano = new Date().getFullYear();
+            const numero = Math.floor(Math.random() * 99999).toString().padStart(5, '0');
+            return `AT-${ano}-${numero}`;
+        }
+
+        // Formatar data e hora
+        function formatarData(data) {
+            return data.toLocaleDateString('pt-BR');
+        }
+
+        function formatarHora(data) {
+            return data.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        // Inicializar formulário
+        document.addEventListener('DOMContentLoaded', function() {
+            const agora = new Date();
+            document.getElementById('protocolNumber').textContent = gerarProtocolo();
+            document.getElementById('requestDate').textContent = formatarData(agora);
+            document.getElementById('requestTime').textContent = formatarHora(agora);
+            document.getElementById('dataAssinatura').valueAsDate = agora;
+            
+            // Mostrar alerta informativo
+            document.getElementById('infoAlert').style.display = 'block';
+        });
+
+        // Mostrar/ocultar justificativa de uso externo
+        document.querySelectorAll('input[name="usoExterno"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const justificativaGroup = document.getElementById('justificativaExternoGroup');
+                if (this.value === 'sim') {
+                    justificativaGroup.style.display = 'block';
+                    document.getElementById('justificativaExterno').required = true;
+                } else {
+                    justificativaGroup.style.display = 'none';
+                    document.getElementById('justificativaExterno').required = false;
+                }
+            });
+        });
+
+        // Máscara para CPF
+        document.getElementById('cpf').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length <= 11) {
+                value = value.replace(/(\d{3})(\d)/, '$1.$2');
+                value = value.replace(/(\d{3})(\d)/, '$1.$2');
+                value = value.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+                e.target.value = value;
+            }
+        });
+
+        // Validar e enviar formulário
+        document.getElementById('assetRequestForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validar todas as declarações
+            const declaracoes = document.querySelectorAll('input[name="declaracoes"]');
+            const todasMarcadas = Array.from(declaracoes).every(cb => cb.checked);
+            
+            if (!todasMarcadas) {
+                alert('⚠️ Por favor, marque todas as declarações de ciência e compromisso.');
+                return false;
+            }
+            
+            // Validar pelo menos um tipo de ativo
+            const tiposAtivo = document.querySelectorAll('input[name="tipoAtivo"]:checked');
+            if (tiposAtivo.length === 0) {
+                alert('⚠️ Por favor, selecione pelo menos um tipo de ativo.');
+                return false;
+            }
+            
+            // Validar pelo menos uma finalidade
+            const finalidades = document.querySelectorAll('input[name="finalidade"]:checked');
+            if (finalidades.length === 0) {
+                alert('⚠️ Por favor, selecione pelo menos uma finalidade de uso.');
+                return false;
+            }
+            
+            // Simular envio bem-sucedido
+            const protocolo = document.getElementById('protocolNumber').textContent;
+            document.getElementById('successProtocol').textContent = protocolo;
+            document.getElementById('successAlert').style.display = 'block';
+            
+            // Rolar para o topo
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Aqui você integraria com o backend do AnnITrack
+            console.log('Formulário enviado com sucesso!');
+            console.log('Protocolo:', protocolo);
+            
+            // Desabilitar formulário após envio
+            const inputs = document.querySelectorAll('input, select, textarea, button[type="submit"]');
+            inputs.forEach(input => input.disabled = true);
+            
+            return false;
+        });
+
+        // Função para salvar rascunho
+        function salvarRascunho() {
+            const formData = new FormData(document.getElementById('assetRequestForm'));
+            const rascunho = {};
+            formData.forEach((value, key) => {
+                rascunho[key] = value;
+            });
+            
+            localStorage.setItem('annitrack_rascunho', JSON.stringify(rascunho));
+            alert('💾 Rascunho salvo com sucesso!');
+        }
+
+        // Carregar rascunho ao abrir página
+        window.addEventListener('load', function() {
+            const rascunho = localStorage.getItem('annitrack_rascunho');
+            if (rascunho && confirm('📋 Existe um rascunho salvo. Deseja carregá-lo?')) {
+                const dados = JSON.parse(rascunho);
+                Object.keys(dados).forEach(key => {
+                    const campo = document.querySelector(`[name="${key}"]`);
+                    if (campo) {
+                        if (campo.type === 'checkbox' || campo.type === 'radio') {
+                            campo.checked = true;
+                        } else {
+                            campo.value = dados[key];
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
